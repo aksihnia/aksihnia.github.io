@@ -536,3 +536,29 @@ section p {
 #contact ul li a {
     display: inline-block;
 }
+
+/* Affichage du projet de session */
+.project-viewer {
+    width: 100%;
+    max-width: 1000px;
+    margin: 1.5em auto;
+    border: 1px solid #D8D1E2;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.project-viewer iframe {
+    display: block;
+    width: 100%;
+    height: 700px;
+    border: none;
+    background-color: #FFFFFF;
+}
+
+/* Lecteur vidéo de la capsule */
+.project-viewer video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #000000;
+}
