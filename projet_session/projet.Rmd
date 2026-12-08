@@ -34,7 +34,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 La Russie est le plus vaste pays du monde par sa superficie. S'étendant de l'Europe à l'Asie, elle se caractérise par une importante diversité régionale, ethnique et socioéconomique. Dans le contexte de l'invasion russe de l'Ukraine, il est pertinent de s'interroger sur les disparités régionales en matière de recrutement militaire au sein de la Fédération de Russie depuis 2022.
 
-Faute de données suffisamment détaillées sur le recrutement militaire à l'échelle régionale, les décès militaires confirmés seront utilisés comme indicateur indirect de la contribution humaine de chaque région à l'effort de guerre russe. Selon les données de Mediazona, reprises dans un rapport de l'Office français de protection des réfugiés et apatrides (OFPRA), les régions ayant enregistré le plus grand nombre de décès militaires confirmés en valeur absolue sont notamment Krasnodar, Sverdlovsk, Tcheliabinsk et Rostov, ainsi que les républiques du Bachkortostan et de Bouriatie, et Moscou (OFPRA, 2024). Le kraï de Perm sera également retenu dans cette analyse, puisque sa proportion de décès militaires rapportée à sa population est supérieure à celle de Bouriatie, de Moscou et de Rostov (Mediazona, 2026).
+Faute de données suffisamment détaillées sur le recrutement militaire à l'échelle régionale, les décès militaires confirmés seront utilisés comme indicateur indirect de la contribution humaine de chaque région à l'effort de guerre russe. Selon les données de Mediazona, reprises dans un rapport de l'Office français de protection des réfugiés et apatrides (OFPRA), les régions ayant enregistré le plus grand nombre de décès militaires confirmés en valeur absolue sont notamment Krasnodar, Sverdlovsk, Tcheliabinsk et Rostov, ainsi que les républiques du Bachkortostan et de Bouriatie, et Moscou (OFPRA, 2024). Le kraï de Perm et la république de Tatarstan seront considérés dans cette analyse, puisque sa proportion de décès militaires rapportée à sa population est supérieure à celle de Bouriatie, de Moscou et de Rostov (Mediazona, 17 novembre 2026).
 
 Afin d'examiner l'existence d'un lien entre les conditions socioéconomiques et la contribution humaine à l'effort de guerre russe, deux indicateurs seront mobilisés pour chacune de ces régions et républiques : le produit régional brut par habitant et le taux de pauvreté. La contribution militaire sera, quant à elle, appréhendée à partir des données relatives aux décès militaires confirmés recensés par région.
 
@@ -46,7 +46,7 @@ Afin d'examiner l'existence d'un lien entre les conditions socioéconomiques et 
 
 Une première observation fait ressortir une concentration géographique des pertes militaires dans la région de l'Oural, où plusieurs des territoires recensant un nombre élevé de décès sont situés.
 
-- **Constat 2 :** Sur un total de **289 136 décès** recensés entre le 24 février 2022 et le 17 novembre 2026, les pertes se répartissent notamment selon les proportions suivantes dans les régions les plus touchées : - **République de Bachkortostan :** 10 % - **République de Tatarstan :** 9 % - **Oblast de Sverdlovsk :** 8 % - **Oblast de Tcheliabinsk :** 7 % - **Kraï de Krasnodar :** 7 % - **Kraï de Perm :** 7 %
+- **Constat 2 :** Sur un total de **289 136 décès** recensés dans 91 régions entre le 24 février 2022 et le 17 novembre 2026, les régions les plus touchées représentent les proportions suivantes de l'ensemble des décès : : - **République de Bachkortostan :** 4 % - **République de Tatarstan :** 4 % - **Oblast de Sverdlovsk :** 3 % - **Oblast de Tcheliabinsk :** 3 % - **Kraï de Krasnodar :** 3 % - **Kraï de Perm :** 3 %
 
 ### Hypothèse de recherche
 
@@ -108,12 +108,12 @@ donnees <- data.frame(
   vraie_valeur = c(
     922283, 1361839, 1124324, 870657, 739699, 1046002, # PIB
     6.2, 3.3, 5.5, 7.1, 7.1, 7.9,                      # Pauvreté
-    7, 9, 8, 7, 10, 7                                  # Pertes
+    3, 4, 3, 3, 4, 3                                  # Pertes
   ),
   etiquette = c(
     "922k", "1,36M", "1,12M", "871k", "740k", "1,05M", # Étiquettes lisibles
     "6,2 %", "3,3 %", "5,5 %", "7,1 %", "7,1 %", "7,9 %",
-    "7 %", "9 %", "8 %", "7 %", "10 %", "7 %"
+    "3 %", "4 %", "3 %", "3 %", "4 %", "3 %"
   )
 )
 
@@ -164,7 +164,7 @@ ggplot(donnees, aes(x = region, y = taille_barre, fill = indicateur)) +
 
 La figure 1 présente les pertes militaires confirmées ainsi que le PIB par habitant et le taux de pauvreté des six régions étudiées. Les données montrent certaines variations d'une région à l'autre, sans toutefois faire ressortir de relation évidente entre les indicateurs socioéconomiques et les pertes militaires confirmées. Par exemple, le Tatarstan et la région de Sverdlovsk affichent des pertes relativement élevées, malgré un PIB par habitant supérieur à celui de plusieurs autres régions et des taux de pauvreté relativement faibles. À l'inverse, le kraï de Perm présente le taux de pauvreté le plus élevé et un PIB par habitant intermédiaire, sans enregistrer le taux de pertes militaires le plus important. Ces observations invitent à nuancer l'hypothèse selon laquelle les conditions économiques seraient un facteur déterminant des disparités régionales.
 
-- **Observation clé 1 :** Le Tatarstan (9 %) et la région de Sverdlovsk (8 %) pourraient constituer des cas atypiques. Les données indiquent des pertes militaires relativement élevées malgré un PIB régional par habitant supérieur et un taux de pauvreté faible (3,3 % au Tatarstan). Cela laisse supposer que des facteurs autres que les conditions socioéconomiques pourraient contribuer à expliquer les disparités régionales observées.
+- **Observation clé 1 :** Le Tatarstan (4 %) et la région de Sverdlovsk (3 %) pourraient constituer des cas atypiques. Les données indiquent des pertes militaires relativement élevées malgré un PIB régional par habitant supérieur et un taux de pauvreté faible (3,3 % au Tatarstan). Cela laisse supposer que des facteurs autres que les conditions socioéconomiques pourraient contribuer à expliquer les disparités régionales observées.
 
 - **Observation clé 2 :** Les données actuellement recueillies ne permettent ni de confirmer ni d'infirmer l'hypothèse de recherche. Pour approfondir l'analyse, il serait nécessaire d'élargir l'échantillon à d'autres régions et républiques présentant des niveaux de pertes militaires plus faibles, afin de comparer leurs indicateurs économiques avec ceux des territoires ayant enregistré davantage de décès.
 
