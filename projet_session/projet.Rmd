@@ -1,0 +1,189 @@
+---
+title: "projet"
+output: html_document
+date: "2026-12-04"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Les recrues russes dans le contexte de l'invasion de l'Ukraine par la Russie
+
+**Auteur(e) :** Sara Leclerc **Cours :** POL-6078 **Date :** 11 décembre 2026
+
+------------------------------------------------------------------------
+
+## Table des matières
+
+1.  [Question de recherche et hypothèse](#1-question-de-recherche-et-hypothèse)
+2.  [Collecte de données](#2-collecte-de-données)
+3.  [Analyse et visualisation des données](#3-analyse-et-visualisation-des-données)
+4.  [Discussion : Justification des choix d'outils](#4-discussion--justification-des-choix-doutils)
+5.  [Bibliographie](#5-bibliographie)
+
+------------------------------------------------------------------------
+
+## 1. Question de recherche et hypothèse
+
+### Question de recherche
+
+> **Dans quelle mesure les facteurs socioéconomiques influencent-ils les disparités régionales en matière de recrutement militaire au sein de la Fédération de Russie depuis 2022 ?**
+
+### Brève revue de la littérature
+
+La Russie est le plus vaste pays du monde par sa superficie. S'étendant de l'Europe à l'Asie, elle se caractérise par une importante diversité régionale, ethnique et socioéconomique. Dans le contexte de l'invasion russe de l'Ukraine, il est pertinent de s'interroger sur les disparités régionales en matière de recrutement militaire au sein de la Fédération de Russie depuis 2022.
+
+Faute de données suffisamment détaillées sur le recrutement militaire à l'échelle régionale, les décès militaires confirmés seront utilisés comme indicateur indirect de la contribution humaine de chaque région à l'effort de guerre russe. Selon les données de Mediazona, reprises dans un rapport de l'Office français de protection des réfugiés et apatrides (OFPRA), les régions ayant enregistré le plus grand nombre de décès militaires confirmés en valeur absolue sont notamment Krasnodar, Sverdlovsk, Tcheliabinsk et Rostov, ainsi que les républiques du Bachkortostan et de Bouriatie, et Moscou (OFPRA, 2024). Le kraï de Perm sera également retenu dans cette analyse, puisque sa proportion de décès militaires rapportée à sa population est supérieure à celle de Bouriatie, de Moscou et de Rostov (Mediazona, 2026).
+
+Afin d'examiner l'existence d'un lien entre les conditions socioéconomiques et la contribution humaine à l'effort de guerre russe, deux indicateurs seront mobilisés pour chacune de ces régions et républiques : le produit régional brut par habitant et le taux de pauvreté. La contribution militaire sera, quant à elle, appréhendée à partir des données relatives aux décès militaires confirmés recensés par région.
+
+- **Constat 1 :** Les régions mentionnées ne se concentrent pas dans une seule partie de la Russie. Elles couvrent notamment :
+  - **Sud de la Russie européenne** : Krasnodar et ~~Rostov~~ ;
+  - **Oural** : Sverdlovsk, Tcheliabinsk ; Bachkortostan et Perm ;
+  - **Sibérie orientale** : ~~Bouriatie~~ ;
+  - **Russie occidentale** : ~~Moscou~~.
+
+Une première observation fait ressortir une concentration géographique des pertes militaires dans la région de l'Oural, où plusieurs des territoires recensant un nombre élevé de décès sont situés.
+
+- **Constat 2 :** Sur un total de **289 136 décès** recensés entre le 24 février 2022 et le 17 novembre 2026, les pertes se répartissent notamment selon les proportions suivantes dans les régions les plus touchées : - **République de Bachkortostan :** 10 % - **République de Tatarstan :** 9 % - **Oblast de Sverdlovsk :** 8 % - **Oblast de Tcheliabinsk :** 7 % - **Kraï de Krasnodar :** 7 % - **Kraï de Perm :** 7 %
+
+### Hypothèse de recherche
+
+À la lumière de la littérature consultée, nous posons l'hypothèse suivante :\
+\> **Il existe une corrélation entre la situation socioéconomique des régions russes et leur contribution au recrutement militaire.**
+
+### Outils utilisés pour cette étape
+
+| Outil | Rôle principal | Justification et méthode d'utilisation |
+|:-----------------------|:-----------------------|:-----------------------|
+| **Google Scholar** | Recherche documentaire scientifique | Utilisé dans un premier temps pour recueillir des études sur les différentes régions russes. Cet outil s'est toutefois révélé insuffisant pour obtenir des données chiffrées récentes et précises sur le recrutement à l'échelle régionale. |
+| **Moteur de recherche Google** | Recherche documentaire élargie | Utilisé en complément de Google Scholar pour repérer des rapports institutionnels (comme l'OFPRA), des enquêtes journalistiques (*Mediazona*, *Meduza*) et des sources directement liées à la question de recherche. |
+| **Google Maps** | Repérage géographique | Utilisé pour situer la localisation des régions et républiques. |
+| **Excel** | Traitement préliminaire des données | Utilisé pour calculer et convertir en pourcentage les taux élevés de décès par région. |
+
+------------------------------------------------------------------------
+
+## 2. Collecte de données
+
+### Présentation de l'outil de collecte
+
+- **Outil choisi :** Mediazona (base de données sur les pertes militaires russes).
+
+  - **Nature des données :** Données quantitatives (nombre de décès confirmés par région) et qualitatives (informations biographiques, statut militaire, origine géographique).
+
+  - **Description de l'outil :** *Mediazona* est un média d'investigation russe indépendant qui, en collaboration avec la BBC et une équipe de bénévoles, recense et vérifie les décès de soldats russes à partir de sources ouvertes (avis de décès, publications sur les réseaux sociaux, registres d'héritage et rapports officiels locaux).
+
+- **Outil choisi :** Roschart (plateforme de visualisation des statistiques officielles russes).
+
+  - **Nature des données :** Données quantitatives (indicateurs économiques, démographiques et sociaux par région : PIB, salaires, chômage, population) et qualitatives (métadonnées descriptives, découpages administratifs, définitions des indicateurs).
+
+  - **Description de l'outil :** *Roschart* est une plateforme en ligne qui agrège et présente sous forme de graphiques interactifs les données statistiques publiques de Rosstat (l'agence fédérale russe des statistiques), permettant de suivre et comparer l'évolution socio-économique des différentes régions de Russie.
+
+------------------------------------------------------------------------
+
+## 3. Analyse et visualisation des données
+
+### Présentation de l'outil d'analyse
+
+- **Outil choisi :** Excel
+  - **Pourquoi cet outil :** Excel a été utilisé pour organiser et analyser les données extraites de Mediazona, notamment pour calculer le pourcentage de pertes militaires pour chaque région. Ces résultats ont ensuite été intégrés au tableau de données utilisé pour l'analyse.
+- **Outil choisi :** ggplot2
+  - **Pourquoi cet outil :** Cet outil permet de produire des visualisations claires et personnalisables à partir de données quantitatives. Il facilite la mise en évidence des tendances, des disparités régionales et des éventuels cas atypiques. De plus, le code utilisé peut facilement être réutilisé et adapté afin d'intégrer des données supplémentaires à des fins de comparaison, ce qui rend la démarche reproductible.
+- **Outil choisi :** Claude
+  - **Pourquoi cet outil :** Cet outil a été utilisé comme outil d'assistance pour orienter la rédaction et la correction du code R avec le package ggplot2. Il a notamment permis de guider la création du graphique, d'ajuster sa présentation visuelle et de faciliter la représentation des données à des fins de comparaison.
+
+### Présentation des résultats et visualisations
+
+```{r graphique-regions, echo=FALSE, warning=FALSE, message=FALSE, fig.width=8.5, fig.height=5.5}
+library(ggplot2)
+
+# 1. Création des données avec calcul de la taille relative (pour l'affichage)
+donnees <- data.frame(
+  region = rep(c("Krasnodar", "Tatarstan", "Sverdlovsk", "Tcheliabinsk", "Bachkortostan", "Perm"), 3),
+  indicateur = factor(
+    rep(c("PIB / hab.", "Pauvreté", "Pertes militaires"), each = 6),
+    levels = c("Pertes militaires", "Pauvreté", "PIB / hab.") # Ordre d'empilement
+  ),
+  vraie_valeur = c(
+    922283, 1361839, 1124324, 870657, 739699, 1046002, # PIB
+    6.2, 3.3, 5.5, 7.1, 7.1, 7.9,                      # Pauvreté
+    7, 9, 8, 7, 10, 7                                  # Pertes
+  ),
+  etiquette = c(
+    "922k", "1,36M", "1,12M", "871k", "740k", "1,05M", # Étiquettes lisibles
+    "6,2 %", "3,3 %", "5,5 %", "7,1 %", "7,1 %", "7,9 %",
+    "7 %", "9 %", "8 %", "7 %", "10 %", "7 %"
+  )
+)
+
+# 2. Normalisation (chaque indicateur est mis sur une échelle de 0 à 100 par rapport à son max)
+donnees$taille_barre <- ave(donnees$vraie_valeur, donnees$indicateur, FUN = function(x) (x / max(x)) * 100)
+
+# 3. Le graphique en une colonne par région
+ggplot(donnees, aes(x = region, y = taille_barre, fill = indicateur)) +
+  # Barres empilées
+  geom_col(width = 0.65, color = "white", linewidth = 0.8) +
+  
+  # Ajout des vraies valeurs au centre de chaque couleur
+  geom_text(
+    aes(label = etiquette),
+    position = position_stack(vjust = 0.5),
+    color = "white",
+    fontface = "bold",
+    size = 3.8
+  ) +
+  
+  # Trois couleurs bien distinctes
+  scale_fill_manual(
+    values = c(
+      "PIB / hab." = "#2c3e50",        # Bleu foncé
+      "Pauvreté" = "#e67e22",          # Orange
+      "Pertes militaires" = "#c0392b"  # Rouge
+    ),
+    name = "Indicateur :"
+  ) +
+  
+  # Titres et nettoyage des axes
+  labs(
+    title = "Profil comparé des régions",
+    subtitle = "Hauteur des blocs proportionnelle au maximum de chaque indicateur",
+    x = NULL,
+    y = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.y = element_blank(),      # Cache l'axe Y (inutile car échelles différentes)
+    panel.grid = element_blank(),       # Enlève la grille pour un rendu épuré
+    legend.position = "top",            # Légende en haut
+    plot.title = element_text(face = "bold", size = 14),
+    axis.text.x = element_text(face = "bold", size = 11, color = "black")
+  )
+
+```
+
+La figure 1 présente les pertes militaires confirmées ainsi que le PIB par habitant et le taux de pauvreté des six régions étudiées. Les données montrent certaines variations d'une région à l'autre, sans toutefois faire ressortir de relation évidente entre les indicateurs socioéconomiques et les pertes militaires confirmées. Par exemple, le Tatarstan et la région de Sverdlovsk affichent des pertes relativement élevées, malgré un PIB par habitant supérieur à celui de plusieurs autres régions et des taux de pauvreté relativement faibles. À l'inverse, le kraï de Perm présente le taux de pauvreté le plus élevé et un PIB par habitant intermédiaire, sans enregistrer le taux de pertes militaires le plus important. Ces observations invitent à nuancer l'hypothèse selon laquelle les conditions économiques seraient un facteur déterminant des disparités régionales.
+
+- **Observation clé 1 :** Le Tatarstan (9 %) et la région de Sverdlovsk (8 %) pourraient constituer des cas atypiques. Les données indiquent des pertes militaires relativement élevées malgré un PIB régional par habitant supérieur et un taux de pauvreté faible (3,3 % au Tatarstan). Cela laisse supposer que des facteurs autres que les conditions socioéconomiques pourraient contribuer à expliquer les disparités régionales observées.
+
+- **Observation clé 2 :** Les données actuellement recueillies ne permettent ni de confirmer ni d'infirmer l'hypothèse de recherche. Pour approfondir l'analyse, il serait nécessaire d'élargir l'échantillon à d'autres régions et républiques présentant des niveaux de pertes militaires plus faibles, afin de comparer leurs indicateurs économiques avec ceux des territoires ayant enregistré davantage de décès.
+
+------------------------------------------------------------------------
+
+## 4. Discussion : Justification des choix d'outils
+
+Les outils utilisés dans le cadre de cette recherche sont les suivants : Google Scholar, le moteur de recherche Google, Google Maps, Excel, Markdown, différentes bases de données statistiques, Claude et ggplot2.
+
+- **Accessibilité et coût :** La plupart des outils utilisés sont accessibles gratuitement, à l'exception d'Excel, auquel j'ai accès par l'intermédiaire de l'Université. Certains outils, comme Claude, peuvent également comporter des fonctionnalités payantes.
+- **Communauté et popularité dans le domaine :** Google Scholar est largement utilisé dans le milieu universitaire pour repérer la littérature scientifique. De son côté, ggplot2 est un package populaire du langage de programmation R, notamment pour la production de visualisations statistiques et l'analyse de données en sciences sociales.
+- **Compatibilité et interopérabilité :** Les différents outils utilisés sont complémentaires et permettent de passer de la collecte à l'organisation, puis à la visualisation des données. Les données recueillies à partir des bases statistiques et des recherches documentaires ont notamment pu être organisées dans Excel, puis exploitées dans R avec ggplot2 pour produire les graphiques. Markdown a également permis de structurer et de présenter les différentes étapes du travail.
+- **Transparence et réplicabilité :** Les données statistiques accessibles et les scripts R utilisés pour créer les graphiques permettent à un autre chercheur de reprendre la même démarche. Markdown permet également de conserver et d'organiser les différentes étapes du travail, notamment les sources consultées, les recherches effectuées, les choix méthodologiques et les résultats. Cela facilite la compréhension et la reproduction de la recherche.
+- **Adaptabilité et flexibilité :** Les outils utilisés offrent une certaine flexibilité dans la réalisation du travail. Par exemple, Excel permet de modifier et de mettre à jour facilement les données, tandis que ggplot2 permet d'ajuster les graphiques selon les besoins de l'analyse. Il est également possible d'ajouter de nouvelles régions, de modifier les indicateurs ou de changer le type de visualisation sans devoir reprendre le travail depuis le début.
+
+------------------------------------------------------------------------
+
+## 5. Bibliographie
+
+- Office français de protection des réfugiés et apatrides. (2024). *Russian Federation: Military recruitment for the war in Ukraine in 2023. Update of EUAA reports on military service in the Russian Federation*. <https://www.ofpra.gouv.fr/libraries/pdf.js/web/viewer.html?file=/sites/default/files/ofpra_flora/2403_rus_military_recruitment.pdf>
+- Mediazona. (2026, 17 novembre). *Russian losses in the war with Ukraine: Mediazona count, updated*. <https://en.zona.media/article/2026/12/07/casualties_eng-trl>
+- Roschart. (s. d.). *Roschart: Russian statistics in charts — Regional statistics*. <https://roschart.ru/en/regions>
